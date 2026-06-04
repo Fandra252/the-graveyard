@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { useAuthStore } from '@/store/useAuthStore';
 import { Button } from '@/components/ui/button';
 import { Ghost, LogOut, PlusCircle, LayoutDashboard, Search } from 'lucide-react';
+import Image from 'next/image';
+import Logo from "@/assets/images/primary-logo.png"
 
 export default function Navbar() {
   const { user, logout } = useAuthStore();
@@ -12,9 +14,9 @@ export default function Navbar() {
     <nav className="border-b border-border bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60 sticky top-0 z-50">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
-          <Ghost className="w-8 h-8 text-primary" />
+          <Image src={Logo} alt='logo' width={100} height={100} className='w-[25px] h-[25px]' />
           <span className="font-bold text-xl tracking-tight hidden sm:inline-block">
-            The <span className="text-primary">Failure</span> Log
+            <span className="text-primary">Fail</span> Forward
           </span>
         </Link>
 

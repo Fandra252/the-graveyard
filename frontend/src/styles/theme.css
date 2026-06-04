@@ -1,0 +1,31 @@
+:root {
+  /* Brand Colors */
+  --primary: #98471B;
+
+  /* Backgrounds */
+  --background: #FCF9F8;
+  --background-2: #F9F6F5;
+  --surface: #FFFFFF;
+  --secondary: #EDDDCA;
+
+  /* Text */
+  --foreground: #1B1C1C;
+  --secondary-foreground: #55433B;
+  --muted: #6B7280;
+
+  /* Border */
+  --border: #E5E7EB;
+  --border-2: #F5EEEB;
+
+  /* Status */
+  --success: #16A34A;
+  --warning: #F59E0B;
+  --danger: #DC2626;
+}
+
+/* .dark {
+  --background: #1B1C1C;
+  --surface: #242525;
+  --foreground: #FCF9F8;
+  --border: #404040;
+} */

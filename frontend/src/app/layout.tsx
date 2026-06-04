@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import "../styles/theme.css";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,6 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 import Navbar from "@/components/Navbar";
+import { ToastProvider } from "@/components/ui/toast";
 
 export const metadata: Metadata = {
   title: "The Failure Log — Developer Failure Tracking & Learning",
@@ -29,12 +31,14 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground" suppressHydrationWarning>
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <footer className="border-t border-border py-8 text-center text-sm text-muted-foreground bg-black/20">
-          <p>© {new Date().getFullYear()} The Failure Log. Built for builders who fail forward.</p>
-        </footer>
+      <body className="min-h-full flex flex-col bg-[#F7F0EC] text-black" suppressHydrationWarning>
+        <ToastProvider>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <footer className="border-t border-border py-8 text-center text-sm text-muted-foreground bg-black/20">
+            <p>© {new Date().getFullYear()} The Failure Log. Built for builders who fail forward.</p>
+          </footer>
+        </ToastProvider>
       </body>
     </html>
   );

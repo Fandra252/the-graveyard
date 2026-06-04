@@ -33,12 +33,15 @@ const FAILURE_REASONS = [
 ];
 
 import { Project } from '@/types';
+import { useToast } from '@/components/ui/toast';
 
 export default function CreateProjectPage() {
   const [isLoading, setIsLoading] = useState(false);
+  const [isHydrated, setIsHydrated] = useState(false);
   const [projects, setProjects] = useState<Project[]>([]);
   const router = useRouter();
   const { user } = useAuthStore();
+  const { toast } = useToast();
 
   // Form State
   const [formData, setFormData] = useState({
@@ -56,7 +59,20 @@ export default function CreateProjectPage() {
   });
 
   useEffect(() => {
-    if (!user) router.push('/login');
+    const handle = requestAnimationFrame(() => {
+      setIsHydrated(true);
+    });
+    return () => cancelAnimationFrame(handle);
+  }, []);
+
+  useEffect(() => {
+    if (!isHydrated) return;
+
+    if (!user) {
+      toast('Please log in first', 'warning');
+      router.push('/login');
+      return;
+    }
     
     const fetchMyProjects = async () => {
       try {
@@ -67,7 +83,9 @@ export default function CreateProjectPage() {
       }
     };
     fetchMyProjects();
-  }, [user, router]);
+  }, [user, router, isHydrated]);
+
+  if (!isHydrated || !user) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -82,9 +100,11 @@ export default function CreateProjectPage() {
       };
 
       await api.post('/projects', payload);
+      toast('Failure log published successfully!', 'success');
       router.push('/dashboard');
     } catch (err) {
       console.error(err);
+      toast('Failed to publish failure log', 'error');
     } finally {
       setIsLoading(false);
     }

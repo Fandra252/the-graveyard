@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 
 import { Project, Comment } from '@/types';
+import { useToast } from '@/components/ui/toast';
 
 export default function ProjectDetailsPage() {
   const { id } = useParams();
@@ -34,6 +35,7 @@ export default function ProjectDetailsPage() {
   const [isInsightLoading, setIsInsightLoading] = useState(false);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const { user } = useAuthStore();
+  const { toast } = useToast();
   const router = useRouter();
 
   const fetchData = useCallback(async () => {
@@ -60,18 +62,19 @@ export default function ProjectDetailsPage() {
 
   const handleInsight = async () => {
     if (!user) {
-      router.push('/login');
+      toast('Please log in first', 'warning');
       return;
     }
     setIsInsightLoading(true);
     try {
       await api.post(`/insights/${id}`);
       fetchData(); // Refresh to get new count
+      toast('Thanks for learning from this failure!', 'success');
     } catch (err) {
       if (axios.isAxiosError(err)) {
-        alert(err.response?.data?.message || 'Failed to add insight');
+        toast(err.response?.data?.message || 'Failed to add insight', 'error');
       } else {
-        alert('Failed to add insight');
+        toast('Failed to add insight', 'error');
       }
     } finally {
       setIsInsightLoading(false);
@@ -85,11 +88,12 @@ export default function ProjectDetailsPage() {
       if (project) {
         setProject({ ...project, aiAnalysis: res.data });
       }
+      toast('AI Analysis generated successfully!', 'success');
     } catch (err) {
       if (axios.isAxiosError(err)) {
-        alert(err.response?.data?.message || 'Failed to analyze project');
+        toast(err.response?.data?.message || 'Failed to analyze project', 'error');
       } else {
-        alert('Failed to analyze project');
+        toast('Failed to analyze project', 'error');
       }
     } finally {
       setIsAnalyzing(false);
@@ -99,6 +103,7 @@ export default function ProjectDetailsPage() {
   const handleAddComment = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user) {
+      toast('Please log in first', 'warning');
       router.push('/login');
       return;
     }
@@ -108,8 +113,10 @@ export default function ProjectDetailsPage() {
       await api.post(`/comments/${id}`, { content: newComment });
       setNewComment('');
       fetchData(); // Refresh comments
+      toast('Comment posted successfully!', 'success');
     } catch (err) {
       console.error(err);
+      toast('Failed to post comment', 'error');
     }
   };
 

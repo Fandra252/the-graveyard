@@ -20,15 +20,28 @@ import {
 } from 'lucide-react';
 
 import { Project } from '@/types';
+import { useToast } from '@/components/ui/toast';
 
 export default function DashboardPage() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isHydrated, setIsHydrated] = useState(false);
   const { user } = useAuthStore();
+  const { toast } = useToast();
   const router = useRouter();
 
   useEffect(() => {
+    const handle = requestAnimationFrame(() => {
+      setIsHydrated(true);
+    });
+    return () => cancelAnimationFrame(handle);
+  }, []);
+
+  useEffect(() => {
+    if (!isHydrated) return;
+
     if (!user) {
+      toast('Please log in first', 'warning');
       router.push('/login');
       return;
     }
@@ -50,9 +63,9 @@ export default function DashboardPage() {
     };
 
     fetchMyProjects();
-  }, [user, router]);
+  }, [user, router, isHydrated]);
 
-  if (!user) return null;
+  if (!isHydrated || !user) return null;
 
   return (
     <div className="container mx-auto px-4 py-12">
